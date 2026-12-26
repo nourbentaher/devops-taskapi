@@ -50,7 +50,7 @@ jobs:
       - name: DAST (OWASP ZAP API scan)
         run: |
           mkdir zap && chmod 777 zap
-          docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+          docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" zaproxy/zap-stable \
             zap-api-scan.py -t http://localhost:8000/openapi.json -f openapi -I \
             -r zap-report.html -J zap-report.json
       - uses: actions/upload-artifact@v7
